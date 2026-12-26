@@ -1,0 +1,6 @@
+arm: mingru
+clip: 0.2775669216146582
+lr: 0.01695800716261116
+task: mackey_glass
+val_nrmse: 0.0804758107912127
+weight_decay: 1.4793398377340485e-05

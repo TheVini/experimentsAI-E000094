@@ -1,0 +1,16 @@
+{
+ "task": "mackey_glass",
+ "arm": "mingru",
+ "seed": 1,
+ "data_seed": 301,
+ "cfg": {
+  "lr": 0.01695800716261116,
+  "weight_decay": 1.4793398377340485e-05,
+  "clip": 0.2775669216146582
+ },
+ "val_nrmse": 0.0823405803968118,
+ "test_nrmse": 0.08248796847858471,
+ "train_seconds": 6.676482677998138,
+ "params": 321,
+ "diverged": false
+}

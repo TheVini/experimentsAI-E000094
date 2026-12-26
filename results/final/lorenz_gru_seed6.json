@@ -1,0 +1,16 @@
+{
+ "task": "lorenz",
+ "arm": "gru",
+ "seed": 6,
+ "data_seed": 306,
+ "cfg": {
+  "lr": 0.01567236964843071,
+  "weight_decay": 0.00021433828801510933,
+  "clip": 3.989855866131564
+ },
+ "val_nrmse": 0.21686357513442975,
+ "test_nrmse": 0.1567033837585388,
+ "train_seconds": 3.3325910929997917,
+ "params": 13313,
+ "diverged": false
+}

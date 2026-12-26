@@ -1,0 +1,30 @@
+# E000094. r2 tuning protocol: 12 random-search trials per (task, arm) with INDEPENDENT draws (own random stream), each trial run with 3 tuning seeds
+# (initialization) on the tuning sequence and scored by the mean validation nRMSE. Final runs: every seed also generates a NEW sequence
+# (data seed = final_data_seed_base + seed; a sequence with a non-finite value is replaced by the sequence of data seed + 50, fixed in advance).
+# Both arms tune the same 3 hyperparameters (symmetric).
+sampler_seed: 20261294
+n_trials: 12
+tune_seeds: [1000, 1001, 1002]
+final_data_seed_base: 300
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+steps: 1500
+batch: 32
+window: 100
+ranges:
+  lr:           {dist: loguniform, low: 1.0e-3, high: 3.0e-2}
+  weight_decay: {dist: loguniform, low: 1.0e-6, high: 1.0e-1}
+  clip:         {dist: loguniform, low: 0.1,    high: 10.0}
+hyper:
+  gru:    [lr, weight_decay, clip]
+  mingru: [lr, weight_decay, clip]
+tasks: [mackey_glass, lorenz, narma10]
+arms:
+  gru:    "cuDNN GRU, hidden 64, linear head, AdamW, 1500 steps, windows of 100 (baseline)"
+  mingru: "minGRU (gates independent of the hidden state, no reset gate), hidden 64, linear head, same optimizer and schedule, parallel log-space scan in training (treatment)"
+bench:
+  batch: 32
+  din: 3
+  windows: [100, 1000]
+  warmup_steps: 20
+  steps_per_rep: 50
+  reps: 20

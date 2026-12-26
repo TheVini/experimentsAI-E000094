@@ -1,0 +1,16 @@
+{
+ "task": "lorenz",
+ "arm": "mingru",
+ "seed": 0,
+ "data_seed": 300,
+ "cfg": {
+  "lr": 0.022922709740686113,
+  "weight_decay": 2.8598563478868614e-06,
+  "clip": 2.977129188252912
+ },
+ "val_nrmse": 0.46869556213001745,
+ "test_nrmse": 0.47334685895294537,
+ "train_seconds": 5.925831043990911,
+ "params": 577,
+ "diverged": false
+}

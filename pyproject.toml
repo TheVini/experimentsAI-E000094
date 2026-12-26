@@ -1,0 +1,17 @@
+[project]
+name = "e094-mingru-vs-gru"
+version = "0.1.0"
+description = "ExperimentsAI E000094: minGRU (parallel scan) against a cuDNN GRU of the same hidden size on NARMA-10, Lorenz and Mackey-Glass"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

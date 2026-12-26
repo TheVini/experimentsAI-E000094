@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000094: minGRU (parallel scan) against a cuDNN GRU of the same hidden size on Mackey-Glass, Lorenz-63 and NARMA-10"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000094"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "The minGRU drops the dependence of its gates on the hidden state so that it can be trained with a parallel scan, and is reported as competitive and much faster to train, with speedups measured against non-cuDNN baselines. We compared a minGRU and a cuDNN GRU of hidden size 64 on Mackey-Glass, Lorenz-63 and NARMA-10 with 10 seeds on newly generated sequences and 12 independent tuning trials of 3 tuning seeds per task and arm, and measured the training step alone on the GPU. The pre-registered claim (non-inferior within 15% on all three tasks and at least 5 times faster at window 100) is not supported: the test nRMSE ratio minGRU / GRU is 9.36 [8.67, 10.1] on Mackey-Glass, 3.88 [2.66, 5.65] on Lorenz-63 and 6.84 [4.92, 9.51] on NARMA-10, and the minGRU step is 1.6 times slower (ratio GRU / minGRU 0.61 [0.54, 0.70]). Scope is hidden size 64, short windows, three synthetic tasks and a Python-level scan."
+keywords:
+  - "minGRU"
+  - "parallel scan"
+  - "GRU"
+  - "non-inferiority"

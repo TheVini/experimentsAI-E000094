@@ -1,0 +1,66 @@
+mackey_glass gru 0 {'val_nrmse': 0.008953045177904469, 'test_nrmse': 0.008618205255600517, 'train_seconds': 21.154447533001075, 'params': 12929, 'diverged': False}
+mackey_glass gru 1 {'val_nrmse': 0.009158203707698317, 'test_nrmse': 0.0088861163452745, 'train_seconds': 3.9145370869955514, 'params': 12929, 'diverged': False}
+mackey_glass gru 2 {'val_nrmse': 0.008862114433072273, 'test_nrmse': 0.010244489859796717, 'train_seconds': 3.39755743900605, 'params': 12929, 'diverged': False}
+mackey_glass gru 3 {'val_nrmse': 0.00794752494392277, 'test_nrmse': 0.008094944395532502, 'train_seconds': 3.6830713599920273, 'params': 12929, 'diverged': False}
+mackey_glass gru 4 {'val_nrmse': 0.007631623968768151, 'test_nrmse': 0.007410693075300866, 'train_seconds': 3.403455089995987, 'params': 12929, 'diverged': False}
+mackey_glass gru 5 {'val_nrmse': 0.008308880556734137, 'test_nrmse': 0.007269656646767444, 'train_seconds': 3.358907914007432, 'params': 12929, 'diverged': False}
+mackey_glass gru 6 {'val_nrmse': 0.008416094151345413, 'test_nrmse': 0.007989608214469146, 'train_seconds': 3.6685254059993895, 'params': 12929, 'diverged': False}
+mackey_glass gru 7 {'val_nrmse': 0.008701028325208377, 'test_nrmse': 0.008329479853461885, 'train_seconds': 3.6239983620034764, 'params': 12929, 'diverged': False}
+mackey_glass gru 8 {'val_nrmse': 0.007914278250582883, 'test_nrmse': 0.00803240792694505, 'train_seconds': 3.5357186420005746, 'params': 12929, 'diverged': False}
+mackey_glass gru 9 {'val_nrmse': 0.008014640338400473, 'test_nrmse': 0.007667797495722747, 'train_seconds': 3.562153834005585, 'params': 12929, 'diverged': False}
+mackey_glass mingru 0 {'val_nrmse': 0.06831408050554501, 'test_nrmse': 0.06869608691445246, 'train_seconds': 7.4777626499999315, 'params': 321, 'diverged': False}
+mackey_glass mingru 1 {'val_nrmse': 0.0823405803968118, 'test_nrmse': 0.08248796847858471, 'train_seconds': 6.676482677998138, 'params': 321, 'diverged': False}
+mackey_glass mingru 2 {'val_nrmse': 0.07426995048712615, 'test_nrmse': 0.07794478482680249, 'train_seconds': 6.753642288997071, 'params': 321, 'diverged': False}
+mackey_glass mingru 3 {'val_nrmse': 0.07413178016878368, 'test_nrmse': 0.07485151819607372, 'train_seconds': 7.366231173000415, 'params': 321, 'diverged': False}
+mackey_glass mingru 4 {'val_nrmse': 0.08108132132529083, 'test_nrmse': 0.08227372033852759, 'train_seconds': 5.967670458994689, 'params': 321, 'diverged': False}
+mackey_glass mingru 5 {'val_nrmse': 0.08227813339862482, 'test_nrmse': 0.0761403838905709, 'train_seconds': 5.729536536993692, 'params': 321, 'diverged': False}
+mackey_glass mingru 6 {'val_nrmse': 0.07586415909555244, 'test_nrmse': 0.07394517707342928, 'train_seconds': 6.156133454001974, 'params': 321, 'diverged': False}
+mackey_glass mingru 7 {'val_nrmse': 0.07997259561446159, 'test_nrmse': 0.08016612694780463, 'train_seconds': 6.551712276996113, 'params': 321, 'diverged': False}
+mackey_glass mingru 8 {'val_nrmse': 0.07743263438140466, 'test_nrmse': 0.07627958328708202, 'train_seconds': 6.451408159991843, 'params': 321, 'diverged': False}
+mackey_glass mingru 9 {'val_nrmse': 0.07743739605095092, 'test_nrmse': 0.07713610055747763, 'train_seconds': 5.796412871000939, 'params': 321, 'diverged': False}
+lorenz gru 0 {'val_nrmse': 0.05674246703702875, 'test_nrmse': 0.08531244108376342, 'train_seconds': 3.695265788002871, 'params': 13313, 'diverged': False}
+lorenz gru 1 {'val_nrmse': 0.021255734207207704, 'test_nrmse': 0.10025604275510297, 'train_seconds': 3.9329204780078726, 'params': 13313, 'diverged': False}
+lorenz gru 2 {'val_nrmse': 0.21334104989822059, 'test_nrmse': 0.1612374906635891, 'train_seconds': 3.7960077750030905, 'params': 13313, 'diverged': False}
+lorenz gru 3 {'val_nrmse': 0.0957683767320155, 'test_nrmse': 0.06833300059929624, 'train_seconds': 3.5079274189920397, 'params': 13313, 'diverged': False}
+lorenz gru 4 {'val_nrmse': 0.19895713149118313, 'test_nrmse': 0.19488027013912726, 'train_seconds': 4.089262758003315, 'params': 13313, 'diverged': False}
+lorenz gru 5 {'val_nrmse': 0.13350642434164833, 'test_nrmse': 0.04965417684717658, 'train_seconds': 3.938936436010408, 'params': 13313, 'diverged': False}
+lorenz gru 6 {'val_nrmse': 0.21686357513442975, 'test_nrmse': 0.1567033837585388, 'train_seconds': 3.3325910929997917, 'params': 13313, 'diverged': False}
+lorenz gru 7 {'val_nrmse': 0.045136060418206204, 'test_nrmse': 0.2683743110372098, 'train_seconds': 3.399127074997523, 'params': 13313, 'diverged': False}
+lorenz gru 8 {'val_nrmse': 0.09315342512505488, 'test_nrmse': 0.1040115138381999, 'train_seconds': 3.3642856100050267, 'params': 13313, 'diverged': False}
+lorenz gru 9 {'val_nrmse': 0.1419303062095751, 'test_nrmse': 0.18535958789397813, 'train_seconds': 3.37458685200545, 'params': 13313, 'diverged': False}
+lorenz mingru 0 {'val_nrmse': 0.46869556213001745, 'test_nrmse': 0.47334685895294537, 'train_seconds': 5.925831043990911, 'params': 577, 'diverged': False}
+lorenz mingru 1 {'val_nrmse': 0.4898803110734505, 'test_nrmse': 0.47696086688554906, 'train_seconds': 6.116602647001855, 'params': 577, 'diverged': False}
+lorenz mingru 2 {'val_nrmse': 0.4747958083302279, 'test_nrmse': 0.4585563240303868, 'train_seconds': 5.905518649000442, 'params': 577, 'diverged': False}
+lorenz mingru 3 {'val_nrmse': 0.49125097824650227, 'test_nrmse': 0.472737118424391, 'train_seconds': 5.478986387999612, 'params': 577, 'diverged': False}
+lorenz mingru 4 {'val_nrmse': 0.48496691746345216, 'test_nrmse': 0.49049466923375246, 'train_seconds': 5.679756942001404, 'params': 577, 'diverged': False}
+lorenz mingru 5 {'val_nrmse': 0.47292326944890295, 'test_nrmse': 0.47371328413955316, 'train_seconds': 6.129365101005533, 'params': 577, 'diverged': False}
+lorenz mingru 6 {'val_nrmse': 0.4905821555532373, 'test_nrmse': 0.4877912772143296, 'train_seconds': 6.959101539992844, 'params': 577, 'diverged': False}
+lorenz mingru 7 {'val_nrmse': 0.48170471325692876, 'test_nrmse': 0.47654406670157695, 'train_seconds': 5.618656923994422, 'params': 577, 'diverged': False}
+lorenz mingru 8 {'val_nrmse': 0.47923110049838524, 'test_nrmse': 0.46216245209298085, 'train_seconds': 5.63573689799523, 'params': 577, 'diverged': False}
+lorenz mingru 9 {'val_nrmse': 0.4542659130818833, 'test_nrmse': 0.4629230277792079, 'train_seconds': 6.371284552995348, 'params': 577, 'diverged': False}
+narma10 gru 0 {'val_nrmse': 0.06909079770393549, 'test_nrmse': 0.06832988905442887, 'train_seconds': 3.5548756170028355, 'params': 12929, 'diverged': False}
+src/tasks.py:16: RuntimeWarning: overflow encountered in scalar multiply
+  y[t + 1] = 0.3 * y[t] + 0.05 * y[t] * y[t - 9:t + 1].sum() + 1.5 * u[t - 9] * u[t] + 0.1
+.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+src/tasks.py:68: RuntimeWarning: invalid value encountered in subtract
+  return ((u - mu) / sd).astype(np.float64), ((y - ym) / ys).astype(np.float64)
+narma10 gru 1 {'val_nrmse': 0.07103144588105614, 'test_nrmse': 0.12218845925169108, 'train_seconds': 3.614350978998118, 'params': 12929, 'diverged': False}
+narma10 gru 2 {'val_nrmse': 0.060521337207227084, 'test_nrmse': 0.07962956515644848, 'train_seconds': 3.658166623004945, 'params': 12929, 'diverged': False}
+narma10 gru 3 {'val_nrmse': 0.1143945161331527, 'test_nrmse': 0.11551807243960852, 'train_seconds': 3.7408739429956768, 'params': 12929, 'diverged': False}
+narma10 gru 4 {'val_nrmse': 0.2592654228527407, 'test_nrmse': 0.276361238754612, 'train_seconds': 3.460299065001891, 'params': 12929, 'diverged': False}
+narma10 gru 5 {'val_nrmse': 0.06032263210554846, 'test_nrmse': 0.06615478020024138, 'train_seconds': 3.2698277400049847, 'params': 12929, 'diverged': False}
+narma10 gru 6 {'val_nrmse': 0.06799368613259632, 'test_nrmse': 0.07074533301248967, 'train_seconds': 3.450383799994597, 'params': 12929, 'diverged': False}
+narma10 gru 7 {'val_nrmse': 0.0660260921026522, 'test_nrmse': 0.07842694166249893, 'train_seconds': 3.706706443990697, 'params': 12929, 'diverged': False}
+narma10 gru 8 {'val_nrmse': 0.07699309988157008, 'test_nrmse': 0.07338550469991689, 'train_seconds': 3.4153003160026856, 'params': 12929, 'diverged': False}
+narma10 gru 9 {'val_nrmse': 0.06008213386463767, 'test_nrmse': 0.057977150863045036, 'train_seconds': 3.5489836359920446, 'params': 12929, 'diverged': False}
+narma10 mingru 0 {'val_nrmse': 0.5945420795566932, 'test_nrmse': 0.6208115456762319, 'train_seconds': 5.9762207550083986, 'params': 321, 'diverged': False}
+narma10 mingru 1 {'val_nrmse': 0.6182761883127558, 'test_nrmse': 0.6281295432785129, 'train_seconds': 5.677546595004969, 'params': 321, 'diverged': False}
+narma10 mingru 2 {'val_nrmse': 0.6214084607564921, 'test_nrmse': 0.6017611850228148, 'train_seconds': 5.73564613799681, 'params': 321, 'diverged': False}
+narma10 mingru 3 {'val_nrmse': 0.6238838536807497, 'test_nrmse': 0.6071400808024574, 'train_seconds': 5.87066681899887, 'params': 321, 'diverged': False}
+narma10 mingru 4 {'val_nrmse': 0.6445396233766866, 'test_nrmse': 0.6087643875042245, 'train_seconds': 6.197784780000802, 'params': 321, 'diverged': False}
+narma10 mingru 5 {'val_nrmse': 0.6286072613748173, 'test_nrmse': 0.6025345006383116, 'train_seconds': 5.688416068995139, 'params': 321, 'diverged': False}
+narma10 mingru 6 {'val_nrmse': 0.5870810089372576, 'test_nrmse': 0.6054818169180162, 'train_seconds': 5.4445881489955354, 'params': 321, 'diverged': False}
+narma10 mingru 7 {'val_nrmse': 0.6586245841421428, 'test_nrmse': 0.6282634932360328, 'train_seconds': 6.156671696997364, 'params': 321, 'diverged': False}
+narma10 mingru 8 {'val_nrmse': 0.6104867866940226, 'test_nrmse': 0.6039724220712318, 'train_seconds': 7.2774243260064395, 'params': 321, 'diverged': False}
+narma10 mingru 9 {'val_nrmse': 0.6515049660365034, 'test_nrmse': 0.6162862245721005, 'train_seconds': 6.325221981998766, 'params': 321, 'diverged': False}

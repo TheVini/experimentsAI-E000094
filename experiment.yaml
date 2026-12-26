@@ -1,0 +1,160 @@
+id: E000094
+title: minGRU (parallel scan) against a cuDNN GRU of the same hidden size on Mackey-Glass, Lorenz-63 and NARMA-10
+slug: mingru-vs-gru
+status: concluded
+derived_from: E000041
+techniques:
+- minGRU
+- GRU
+- parallel scan
+- non-inferiority test
+- independent tuning draws
+- timing benchmark
+references:
+- title: Feng et al. (2024), Were RNNs All We Needed? (arXiv:2410.01201), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2410.01201
+  reason: introduces minGRU and minLSTM; training speedups reported against non-cuDNN baselines; no chaotic-forecasting or
+    NARMA benchmark found in the search
+- title: MinGRU-Based Encoder for Turbo Autoencoder Frameworks (arXiv:2503.08451), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2503.08451
+  reason: notes that the minGRU speedup numbers are against non-cuDNN implementations
+- title: E000041 and E000018-r2 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000041
+  reason: 'parents: GRU protocol, tasks, tuning'
+fields:
+- recurrent networks
+- sequence models
+hypothesis:
+  h1: On Mackey-Glass (horizon 40), Lorenz-63 (horizon 16) and NARMA-10, a minGRU with hidden size 64 is non-inferior to a
+    cuDNN GRU with hidden size 64 (test nRMSE ratio minGRU / GRU below 1.15 by a one-sided Welch test on log nRMSE, Holm over
+    3 tasks; 10 seeds, each on a newly generated sequence; each arm tuned with 12 independent trials of 3 tuning seeds), and
+    its training step at window 100 is at least 5 times faster (lower 95% bootstrap limit of the ratio of median seconds per
+    step >= 5, measured alone on the GPU).
+  h0: 'Non-inferiority is not shown on at least one task, or the speed ratio is not shown to be at least 5 (the claim is then
+    reported per component: non-inferior tasks, speed ratio with its interval).'
+  preregistered_on: '2026-12-25'
+  preregistered_commit: 70db912
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- minGRU
+- parallel scan
+- GRU
+- non-inferiority
+pros:
+- Pre-registered joint claim with equal tuning budget (12 independent trials of 3 tuning seeds per task and arm), 10 seeds
+  each on a newly generated sequence and a speed benchmark measured alone on the GPU against the strongest baseline (cuDNN
+  GRU); effects are very large (Cohen's d 3.6 to 27.9) so the verdict does not depend on tuning noise
+- 'Shows that for small synthetic forecasting problems (hidden 64, 100-step windows, batch 32) the minGRU claims of competitive
+  quality and much faster training do not hold: 3.9 to 9.4 times worse nRMSE and a 1.6 times slower step than cuDNN, which
+  is a usable warning against swapping a GRU for a minGRU without a check'
+- The result was predicted by the expectation written before the run and by the untuned smoke test, and all components (three
+  ratios, speed at two windows) are reported separately
+cons:
+- One hidden size (64), one optimizer, 1 500 steps, three synthetic tasks with short memory needs; the minGRU claims were
+  made for language and long-range tasks, and larger models or minLSTM are not tested
+- The minGRU has 20 to 40 times fewer parameters (321 to 577 against 12.9 to 13.3 thousand), so quality is compared at the
+  same hidden size, not at the same parameter count
+- The speed is measured for a Python-level log-space scan without a fused kernel, at window 100 and 1 000 and batch 32; a
+  fused implementation or longer windows could change the ratio
+potential_benefits: 'A caution for replacing GRUs with minGRUs on short sequences: at hidden size 64 and window 100 it was
+  worse and slower in this setting, so any use should be justified by long sequences or a fused scan'
+conclusion: 'H1 is not supported: the minGRU is non-inferior to the cuDNN GRU on none of the three tasks and its training
+  step is slower, not faster. Test nRMSE ratio minGRU / GRU (geometric mean, 10 seeds each on a new sequence, 95% CI): Mackey-Glass
+  9.36 [8.67, 10.1], Lorenz-63 3.88 [2.66, 5.65], NARMA-10 6.84 [4.92, 9.51]; one-sided Holm p = 1.0 for all three (H0 ratio
+  >= 1.15 not rejected), median nRMSE 0.077, 0.47 and 0.61 against 0.0081, 0.13 and 0.076 for the GRU. Speed at window 100
+  (batch 32, measured alone on the GPU): 3.44 ms per step for the minGRU against 2.10 ms for the GRU, ratio GRU / minGRU 0.61
+  [0.54, 0.70], so the pre-registered claim of at least 5 times faster is refuted (exploratory at window 1 000: 0.49). No
+  run diverged in 60 final runs. The minGRU has 321 to 577 parameters against 12 929 to 13 313 for the GRU and was tuned with
+  the same budget (12 independent trials of 3 tuning seeds); even its best tuning trial is worse than the GRU''s (validation
+  nRMSE 0.0805 against 0.0083, 0.489 against 0.164, 0.575 against 0.093). The expectation written before the run (quality
+  claim likely fails, speed claim likely refuted at window 100) is confirmed. During the first part of the run another job
+  (the end of E000090 and a speed smoke test of E000093) shared the GPU, so the seconds per run of the tuning and final stages
+  are not controlled (as pre-registered); the speed benchmark ran alone.'
+abstract: 'The minGRU drops the dependence of its gates on the hidden state so that it can be trained with a parallel scan,
+  and is reported as competitive and much faster to train, with speedups measured against non-cuDNN baselines. We compared
+  a minGRU and a cuDNN GRU of hidden size 64 on Mackey-Glass, Lorenz-63 and NARMA-10 with 10 seeds on newly generated sequences
+  and 12 independent tuning trials of 3 tuning seeds per task and arm, and measured the training step alone on the GPU. The
+  pre-registered claim (non-inferior within 15% on all three tasks and at least 5 times faster at window 100) is not supported:
+  the test nRMSE ratio minGRU / GRU is 9.36 [8.67, 10.1] on Mackey-Glass, 3.88 [2.66, 5.65] on Lorenz-63 and 6.84 [4.92, 9.51]
+  on NARMA-10, and the minGRU step is 1.6 times slower (ratio GRU / minGRU 0.61 [0.54, 0.70]). Scope is hidden size 64, short
+  windows, three synthetic tasks and a Python-level scan.'
+concluded_on: '2026-12-25'
+findings:
+- id: F-170
+  kind: negative
+  statement: 'The pre-registered claim that a hidden-64 minGRU is non-inferior (within 15%) to a hidden-64 cuDNN GRU is not
+    supported on any of three tasks (10 seeds, equal tuning budget): test nRMSE ratio minGRU / GRU 9.36 [8.67, 10.1] on Mackey-Glass,
+    3.88 [2.66, 5.65] on Lorenz-63 and 6.84 [4.92, 9.51] on NARMA-10 (Holm p = 1.0 for all), with no divergence.'
+- id: F-171
+  kind: negative
+  statement: 'The claim that the minGRU trains at least 5 times faster than a cuDNN GRU is refuted at window 100, batch 32
+    and hidden size 64: 3.44 ms per step against 2.10 ms, ratio GRU / minGRU 0.61 [0.54, 0.70], measured alone on the GPU
+    with a Python-level log-space scan; at window 1 000 the minGRU is still slower (0.49), exploratory.'
+- id: F-172
+  kind: 'null'
+  statement: 'The failure of the minGRU is not a tuning artefact in this setting: even the best of its 12 tuning trials is
+    worse than the GRU''s best on every task (validation nRMSE 0.0805 against 0.0083 on Mackey-Glass, 0.489 against 0.164
+    on Lorenz-63, 0.575 against 0.093 on NARMA-10), while it has 321 to 577 parameters against 12 929 to 13 313; the comparison
+    is at equal hidden size, not at equal parameter count.'
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 2.0
+    E: 4.0
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found the minGRU paper and a follow-up noting that its speedups are
+        against non-cuDNN baselines, but no minGRU against GRU comparison on these forecasting tasks and no matched cuDNN
+        benchmark: a known method tested in a new, controlled setting.'
+      E: 'The pre-registered claim is not confirmed: 10 seeds on newly generated sequences, 3 tasks, Cohen''s d 3.6 to 27.9
+        on nRMSE ratios of 3.9 to 9.4 with narrow intervals, and a speed ratio of 0.61 [0.54, 0.70] measured alone; no divergence
+        in 60 final runs; but one hidden size and short synthetic tasks.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 70db912); one-command script including the
+        speed benchmark; no download; 00:22:34 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic series; no application.'
+      A: 'Practical warning for choosing a recurrent layer: at hidden size 64 and window 100 the minGRU was 3.9 to 9.4 times
+        worse and 1.6 times slower than a cuDNN GRU, so it should not replace a GRU on short series without a check; no gain.'
+      C: Parallelizable recurrent networks (minGRU, minLSTM) are a recent topic of the 2026 papers returned by the searches,
+        but with limited follow-up.
+    search_queries:
+    - minGRU minLSTM parallel scan were RNNs all we needed time series forecasting chaotic Lorenz Mackey-Glass NARMA comparison
+      with GRU
+    - minimal gated recurrent unit hidden-state-independent gates parallel training speedup versus cuDNN GRU benchmark sequence
+      length
+  last_commit:
+    date: '2026-12-25'
+    N: 2.0
+    E: 4.0
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found the minGRU paper and a follow-up noting that its speedups are
+        against non-cuDNN baselines, but no minGRU against GRU comparison on these forecasting tasks and no matched cuDNN
+        benchmark: a known method tested in a new, controlled setting.'
+      E: 'The pre-registered claim is not confirmed: 10 seeds on newly generated sequences, 3 tasks, Cohen''s d 3.6 to 27.9
+        on nRMSE ratios of 3.9 to 9.4 with narrow intervals, and a speed ratio of 0.61 [0.54, 0.70] measured alone; no divergence
+        in 60 final runs; but one hidden size and short synthetic tasks.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 70db912); one-command script including the
+        speed benchmark; no download; 00:22:34 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic series; no application.'
+      A: 'Practical warning for choosing a recurrent layer: at hidden size 64 and window 100 the minGRU was 3.9 to 9.4 times
+        worse and 1.6 times slower than a cuDNN GRU, so it should not replace a GRU on short series without a check; no gain.'
+      C: Parallelizable recurrent networks (minGRU, minLSTM) are a recent topic of the 2026 papers returned by the searches,
+        but with limited follow-up.
+    search_queries:
+    - minGRU minLSTM parallel scan were RNNs all we needed time series forecasting chaotic Lorenz Mackey-Glass NARMA comparison
+      with GRU
+    - minimal gated recurrent unit hidden-state-independent gates parallel training speedup versus cuDNN GRU benchmark sequence
+      length

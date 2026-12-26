@@ -1,0 +1,16 @@
+{
+ "task": "narma10",
+ "arm": "mingru",
+ "seed": 4,
+ "data_seed": 304,
+ "cfg": {
+  "lr": 0.006172513706731671,
+  "weight_decay": 9.236876244719886e-05,
+  "clip": 0.10297740588340333
+ },
+ "val_nrmse": 0.6445396233766866,
+ "test_nrmse": 0.6087643875042245,
+ "train_seconds": 6.197784780000802,
+ "params": 321,
+ "diverged": false
+}
